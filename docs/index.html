@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proofs — Lean 4 Research Workspaces &amp; Cross-Problem LLM Wiki</title>
+  <meta name="description" content="A structured, model-agnostic Lean 4 + Mathlib monorepo for formalizing open mathematical problems with strict kernel auditing and a two-level Karpathy LLM Wiki." />
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-alt: #f3f1ec;
+      --ink: #171717;
+      --muted: #57534e;
+      --border: #e5e2da;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --code-bg: #18181b;
+      --code-fg: #f4f4f5;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 246, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--ink); color: #ffffff; }
+    .btn-primary:hover { background: #27272a; text-decoration: none; }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-alt); text-decoration: none; }
+
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      max-width: 780px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stat-pill strong { color: var(--ink); }
+
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    .section-header { margin-bottom: 28px; }
+
+    .section-header h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .layer-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--ink);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #bbf7d0;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .badge-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .problem-path {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .step-title h3 { font-size: 1.04rem; }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .code-wrap { position: relative; }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 16px 64px 16px 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #27272a;
+      color: #e4e4e7;
+      border: 1px solid #3f3f46;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #3f3f46; }
+
+    .tag-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .tag-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+
+    .tag-item p {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.84rem;
+    }
+
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 40px; }
+      section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Proofs <span>Lean 4</span></a>
+      <nav class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#problems">Problems</a>
+        <a href="#wiki">LLM Wiki</a>
+        <a href="#quickstart">Quick Start</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-eyebrow">Lean 4.36.0 &middot; Mathlib &middot; Model-Agnostic AI Workflow</span>
+        <h1>Structured Lean 4 Workspaces for Open Mathematical Problems</h1>
+        <p>
+          A unified monorepo combining strict kernel-verified proof architecture with a two-level
+          Karpathy LLM Wiki—so any mathematician or AI model can pick up a problem, track open
+          conjectures and dead ends, and audit every theorem with zero hidden axioms.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#quickstart">Get Started in 3 Steps</a>
+          <a class="btn btn-secondary" href="#problems">Explore Problem Workspaces</a>
+        </div>
+        <div class="stats">
+          <div class="stat-pill"><strong>8</strong> Problem Workspaces</div>
+          <div class="stat-pill"><strong>Zero</strong> Global <code>axiom</code> / <code>sorry</code></div>
+          <div class="stat-pill"><strong>2-Level</strong> Karpathy LLM Wiki</div>
+          <div class="stat-pill"><strong>Any AI</strong> via <code>AGENTS.md</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <div class="section-header">
+          <h2>Proof Architecture</h2>
+          <p>
+            Every workspace is generated from the same verified <code>template/</code> with a strict
+            one-way dependency graph, separating locked problem statements from conjectures, dead ends, and audits.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <span class="layer-num">LAYER 0–1</span>
+            <h3>Core &amp; Statements</h3>
+            <p>
+              <code>src/Core/</code> holds definitions and constraint bundles.
+              <code>src/Statements.lean</code> locks the exact target proposition so
+              <code>lake build Statements</code> compiles in seconds.
+            </p>
+          </div>
+          <div class="card">
+            <span class="layer-num">LAYER 2</span>
+            <h3>Assumptions &amp; Theory</h3>
+            <p>
+              Unproved conjectures live in <code>src/Assumptions/</code> as <code>Prop</code> fields—never
+              global axioms. <code>src/Theory/</code> builds conditional reductions and discharges them module by module.
+            </p>
+          </div>
+          <div class="card">
+            <span class="layer-num">LAYER 3</span>
+            <h3>Supplements &amp; Main</h3>
+            <p>
+              <code>src/Supplements/MainGlue.lean</code> wires proved components together.
+              <code>src/Main.lean</code> stays minimal (~10 lines) and exports only the headline theorem.
+            </p>
+          </div>
+          <div class="card">
+            <span class="layer-num">LAYER 4</span>
+            <h3>Obstructions, Tests &amp; Audit</h3>
+            <p>
+              <code>Obstructions/</code> formalizes counterexamples and boundary sharpness.
+              <code>Tests/NonVacuity.lean</code> proves constraints are non-contradictory.
+              <code>scripts/audit.sh</code> checks builds, escape hatches, and <code>#print axioms</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problems">
+      <div class="container">
+        <div class="section-header">
+          <h2>Problem Workspaces</h2>
+          <p>
+            Workspaces are split into <code>problems/mathlib-spec/</code> (canonical statement already in Mathlib)
+            and <code>problems/custom-spec/</code> (statement defined and audited in-repo).
+          </p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Filter problems">
+          <button class="tab-btn active" data-filter="all" type="button">All (8)</button>
+          <button class="tab-btn" data-filter="mathlib-spec" type="button">mathlib-spec (1)</button>
+          <button class="tab-btn" data-filter="custom-spec" type="button">custom-spec (7)</button>
+        </div>
+
+        <div class="grid-3" id="problem-grid">
+          <article class="card" data-cat="mathlib-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">mathlib-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Riemann Hypothesis</h3>
+            <p>Binds directly to Mathlib's canonical <code>RiemannHypothesis</code> definition in <code>src/Statements.lean</code>.</p>
+            <div class="problem-path"><code>problems/mathlib-spec/riemann</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Collatz Conjecture</h3>
+            <p>Exact standalone Lean 4 statement of the 3n + 1 map, sharpness proof at n = 0, and verified trajectories (n = 3, n = 27).</p>
+            <div class="problem-path"><code>problems/custom-spec/collatz</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-amber">SPEC_DRAFT</span>
+            </div>
+            <h3>P vs NP Problem</h3>
+            <p>Compiling formalization skeleton with complexity-model constraints, non-vacuity checks, and LLM Wiki memory.</p>
+            <div class="problem-path"><code>problems/custom-spec/pnp</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-amber">SPEC_DRAFT</span>
+            </div>
+            <h3>Navier–Stokes Existence &amp; Smoothness</h3>
+            <p>Workspace for 3D incompressible Navier–Stokes regularity, linked to shared spectral and PDE methods.</p>
+            <div class="problem-path"><code>problems/custom-spec/navier-stokes</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-amber">SPEC_DRAFT</span>
+            </div>
+            <h3>Yang–Mills Existence &amp; Mass Gap</h3>
+            <p>Workspace for constructive quantum gauge theory on R&#8308; and spectral mass-gap formalization.</p>
+            <div class="problem-path"><code>problems/custom-spec/yang-mills</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-amber">SPEC_DRAFT</span>
+            </div>
+            <h3>Hodge Conjecture</h3>
+            <p>Workspace for projective complex manifolds, rational (p,p)-classes, and algebraic cycles.</p>
+            <div class="problem-path"><code>problems/custom-spec/hodge</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-amber">SPEC_DRAFT</span>
+            </div>
+            <h3>Birch &amp; Swinnerton-Dyer Conjecture</h3>
+            <p>Workspace connecting elliptic curves over Q, Hasse–Weil L-functions, and shared bridges with Riemann.</p>
+            <div class="problem-path"><code>problems/custom-spec/bsd</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-amber">SPEC_DRAFT</span>
+            </div>
+            <h3>Poincaré Conjecture</h3>
+            <p>Workspace for formalizing Perelman's theorem on closed, simply connected 3-manifolds in Lean 4.</p>
+            <div class="problem-path"><code>problems/custom-spec/poincare</code></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="wiki">
+      <div class="container">
+        <div class="section-header">
+          <h2>Model-Agnostic Memory &amp; Karpathy LLM Wiki</h2>
+          <p>
+            Switch freely between Claude, Gemini, Codex, Cursor, or local models without losing context.
+            Both the root repository and every problem folder maintain immutable <code>raw/</code> sources
+            and an agent-compiled <code>wiki/</code> governed by <code>AGENTS.md</code>.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Ingest</h3>
+            <p>
+              Drop papers or notes into <code>raw/</code> (never modified). The agent compiles summary pages
+              in <code>wiki/sources/</code>, updates <code>wiki/concepts/</code>, refreshes <code>wiki/index.md</code>,
+              and updates cross-problem bridges in root <code>wiki/bridges/</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>2. Query</h3>
+            <p>
+              Agents read <code>wiki/index.md</code> and <code>wiki/state.md</code> first instead of scanning
+              thousands of lines. Valuable new insights or cross-problem analogies are saved back into <code>wiki/</code>.
+            </p>
+          </div>
+          <div class="card">
+            <h3>3. Lint</h3>
+            <p>
+              Periodic audits detect contradictions, broken <code>[[wikilinks]]</code>, orphan pages, and any
+              <code>[VERIFIED_IN_LEAN]</code> claim whose underlying Lean theorem no longer passes <code>./scripts/audit.sh</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="tag-grid">
+          <div class="tag-item">
+            <span class="badge badge-green">[VERIFIED_IN_LEAN]</span>
+            <p>Compiled and passed <code>./scripts/audit.sh</code> with only standard Lean axioms.</p>
+          </div>
+          <div class="tag-item">
+            <span class="badge badge-blue">[CONJECTURE]</span>
+            <p>Open intermediate claim staged in <code>src/Assumptions/</code>.</p>
+          </div>
+          <div class="tag-item">
+            <span class="badge badge-amber">[REFUTED_IN_OBSTRUCTIONS]</span>
+            <p>Disproved path backed by a counterexample in <code>src/Obstructions/</code>.</p>
+          </div>
+          <div class="tag-item">
+            <span class="badge badge-amber">[FROM_RAW_SOURCE] / [SPEC_DRAFT]</span>
+            <p>Cited literature claim from <code>raw/</code> or draft specification awaiting lock.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="container">
+        <div class="section-header">
+          <h2>Quick Start</h2>
+          <p>Start working on any problem in three simple steps.</p>
+        </div>
+
+        <div class="step-list">
+          <div class="step">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <h3>Clone the repository and enter a problem workspace</h3>
+            </div>
+            <p>Install Lean via <code>elan</code> if needed, then pick any folder under <code>problems/</code>.</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>git clone https://github.com/drader/proofs.git
+cd proofs/problems/custom-spec/collatz</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <h3>Download prebuilt Mathlib cache and run the audit</h3>
+            </div>
+            <p>Fetches compiled Mathlib <code>.olean</code> files, scans for escape hatches, builds all targets, and checks axioms.</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>lake exe cache get
+./scripts/audit.sh</code></pre>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-title">
+              <span class="step-num">3</span>
+              <h3>Hand off to any AI model (Claude, Gemini, Codex, Cursor)</h3>
+            </div>
+            <p>Open the folder in your preferred AI tool and start with this single prompt:</p>
+            <div class="code-wrap">
+              <button class="copy-btn" type="button">Copy</button>
+              <pre><code>Read AGENTS.md, wiki/state.md, and wiki/index.md first. Follow all Lean audit and LLM Wiki rules, and run ./scripts/audit.sh before handoff.</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Proofs</strong> &middot; Lean 4.36.0 + Mathlib &middot; Model-Agnostic Research Monorepo</div>
+      <div>See <code>AGENTS.md</code> and <code>wiki/index.md</code> in the repository root.</div>
+    </div>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('#problem-grid .card');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const code = btn.nextElementSibling.innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+        } catch {
+          btn.textContent = 'Error';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
