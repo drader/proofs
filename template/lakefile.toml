@@ -1,0 +1,60 @@
+name = "proof_template"
+version = "0.1.0"
+defaultTargets = ["Statements", "Main"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+maxHeartbeats = 400000
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# --- Production libraries (part of the trusted proof closure) ---
+
+[[lean_lib]]
+name = "Core"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Statements"
+srcDir = "src"
+roots = ["Statements"]
+
+[[lean_lib]]
+name = "Assumptions"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Theory"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Supplements"
+srcDir = "src"
+
+[[lean_lib]]
+name = "BuildAid"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Main"
+srcDir = "src"
+roots = ["Main"]
+
+# --- Research, testing, and audit libraries (outside Main's import closure) ---
+
+[[lean_lib]]
+name = "Obstructions"
+srcDir = "src"
+
+[[lean_lib]]
+name = "Tests"
+srcDir = "."
+
+[[lean_lib]]
+name = "Audit"
+srcDir = "."

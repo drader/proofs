@@ -1,0 +1,6 @@
+# Cross-Problem Wiki Log
+
+Chronological, append-only log of cross-problem ingests, bridge discoveries, and lint passes.
+
+- **2026-12-20 | Setup | Init** — Created root `proofs/` LLM Wiki (`AGENTS.md`, `raw/`, `wiki/`), split `problems/` into `mathlib-spec/` and `custom-spec/`, and seeded initial shared concept and bridge pages for all seven Millennium Prize Problems.
+- **2026-12-20 | Setup | Add Collatz** — Added `problems/custom-spec/collatz/` with exact Collatz statement and indexed it in `wiki/problems/other-open-problems.md` and `wiki/index.md`.

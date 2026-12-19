@@ -1,0 +1,12 @@
+# Lean / Lake build artifacts & caches (across all problem workspaces)
+.lake/
+build/
+*.olean
+*.ilean
+*.trace
+
+# OS & editor clutter
+.DS_Store
+.vscode/.ropeproject
+*.swp
+*~
