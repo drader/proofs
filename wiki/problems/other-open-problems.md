@@ -8,3 +8,4 @@ Mathematical problems outside the seven Clay Millennium Prize Problems.
 ## Custom In-Repo Specifications (`problems/custom-spec/`)
 - **[[collatz]]** (`problems/custom-spec/collatz/`) — Collatz Conjecture (3n + 1 Problem). Exact formal statement locked in `src/Statements.lean`.
 - **[[grh]]** (`problems/custom-spec/grh/`) — Generalized Riemann Hypothesis for Dirichlet L-functions. Exact statement over Mathlib's `DirichletCharacter.LFunction`.
+- **[[goldbach]]** (`problems/custom-spec/goldbach/`) — Goldbach's Conjecture. Exact statement over Mathlib's `Nat.Prime`.
