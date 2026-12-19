@@ -5,3 +5,4 @@ Chronological, append-only log of cross-problem ingests, bridge discoveries, and
 - **2026-12-20 | Setup | Init** — Created root `proofs/` LLM Wiki (`AGENTS.md`, `raw/`, `wiki/`), split `problems/` into `mathlib-spec/` and `custom-spec/`, and seeded initial shared concept and bridge pages for all seven Millennium Prize Problems.
 - **2026-12-20 | Setup | Add Collatz** — Added `problems/custom-spec/collatz/` with exact Collatz statement and indexed it in `wiki/problems/other-open-problems.md` and `wiki/index.md`.
 - **2026-12-20 | Setup | Add FLT** — Added `problems/mathlib-spec/flt/` using Mathlib's canonical `FermatLastTheorem`.
+- **2026-12-20 | Setup | Add GRH** — Added `problems/custom-spec/grh/` over Mathlib's `DirichletCharacter.LFunction`.
