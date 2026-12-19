@@ -462,7 +462,7 @@
           <a class="btn btn-secondary" href="#problems">Explore Problem Workspaces</a>
         </div>
         <div class="stats">
-          <div class="stat-pill"><strong>8</strong> Problem Workspaces</div>
+          <div class="stat-pill"><strong>13</strong> Problem Workspaces</div>
           <div class="stat-pill"><strong>Zero</strong> Global <code>axiom</code> / <code>sorry</code></div>
           <div class="stat-pill"><strong>2-Level</strong> Karpathy LLM Wiki</div>
           <div class="stat-pill"><strong>Any AI</strong> via <code>AGENTS.md</code></div>
@@ -530,12 +530,62 @@
         </div>
 
         <div class="tabs" role="tablist" aria-label="Filter problems">
-          <button class="tab-btn active" data-filter="all" type="button">All (8)</button>
-          <button class="tab-btn" data-filter="mathlib-spec" type="button">mathlib-spec (1)</button>
-          <button class="tab-btn" data-filter="custom-spec" type="button">custom-spec (7)</button>
+          <button class="tab-btn active" data-filter="all" type="button">All (13)</button>
+          <button class="tab-btn" data-filter="mathlib-spec" type="button">mathlib-spec (2)</button>
+          <button class="tab-btn" data-filter="custom-spec" type="button">custom-spec (11)</button>
         </div>
 
         <div class="grid-3" id="problem-grid">
+          <article class="card" data-cat="mathlib-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">mathlib-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Fermat's Last Theorem</h3>
+            <p>Binds directly to Mathlib's canonical <code>FermatLastTheorem</code> with sharpness at n = 2 (3&sup2; + 4&sup2; = 5&sup2;).</p>
+            <div class="problem-path"><code>problems/mathlib-spec/flt</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Generalized Riemann Hypothesis</h3>
+            <p>Exact statement for Dirichlet L-functions built directly over Mathlib's <code>DirichletCharacter.LFunction</code>.</p>
+            <div class="problem-path"><code>problems/custom-spec/grh</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Goldbach's Conjecture</h3>
+            <p>Exact statement over <code>Nat.Prime</code> with sharpness proof at n = 2 and verified small cases.</p>
+            <div class="problem-path"><code>problems/custom-spec/goldbach</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Twin Prime Conjecture</h3>
+            <p>Exact statement over <code>Nat.Prime</code> with a formal gap-1 impossibility proof for p &ge; 3.</p>
+            <div class="problem-path"><code>problems/custom-spec/twin-primes</code></div>
+          </article>
+
+          <article class="card" data-cat="custom-spec">
+            <div class="problem-card-top">
+              <span class="badge badge-blue">custom-spec</span>
+              <span class="badge badge-green">VERIFIED_IN_LEAN</span>
+            </div>
+            <h3>Legendre's Conjecture</h3>
+            <p>Exact statement over <code>Nat.Prime</code> between consecutive squares with sharpness proof at n = 0.</p>
+            <div class="problem-path"><code>problems/custom-spec/legendre</code></div>
+          </article>
+
           <article class="card" data-cat="mathlib-spec">
             <div class="problem-card-top">
               <span class="badge badge-blue">mathlib-spec</span>
