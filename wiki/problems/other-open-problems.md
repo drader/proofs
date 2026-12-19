@@ -1,6 +1,9 @@
-# Other Open Problems
+# Classical & Other Problems
 
-Open mathematical problems outside the seven Clay Millennium Prize Problems.
+Mathematical problems outside the seven Clay Millennium Prize Problems.
+
+## Mathlib-Backed Specifications (`problems/mathlib-spec/`)
+- **[[flt]]** (`problems/mathlib-spec/flt/`) — Fermat's Last Theorem. Uses Mathlib's canonical `FermatLastTheorem` directly in `src/Statements.lean`.
 
 ## Custom In-Repo Specifications (`problems/custom-spec/`)
-- **[[collatz]]** (`problems/custom-spec/collatz/`) — Collatz Conjecture (3n + 1 Problem). Exact formal statement locked in `src/Statements.lean` (not defined in Mathlib `v4.36.0`).
+- **[[collatz]]** (`problems/custom-spec/collatz/`) — Collatz Conjecture (3n + 1 Problem). Exact formal statement locked in `src/Statements.lean`.
