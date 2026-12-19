@@ -8,3 +8,4 @@ Chronological, append-only log of cross-problem ingests, bridge discoveries, and
 - **2026-12-20 | Setup | Add GRH** — Added `problems/custom-spec/grh/` over Mathlib's `DirichletCharacter.LFunction`.
 - **2026-12-20 | Setup | Add Goldbach** — Added `problems/custom-spec/goldbach/` with exact statement and sharpness at `n = 2`.
 - **2026-12-20 | Setup | Add Twin Primes** — Added `problems/custom-spec/twin-primes/` with exact statement and gap-1 sharpness proof.
+- **2026-12-20 | Setup | Add Legendre** — Added `problems/custom-spec/legendre/` with exact statement and sharpness at `n = 0`.

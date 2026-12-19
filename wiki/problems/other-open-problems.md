@@ -10,3 +10,4 @@ Mathematical problems outside the seven Clay Millennium Prize Problems.
 - **[[grh]]** (`problems/custom-spec/grh/`) — Generalized Riemann Hypothesis for Dirichlet L-functions. Exact statement over Mathlib's `DirichletCharacter.LFunction`.
 - **[[goldbach]]** (`problems/custom-spec/goldbach/`) — Goldbach's Conjecture. Exact statement over Mathlib's `Nat.Prime`.
 - **[[twin-primes]]** (`problems/custom-spec/twin-primes/`) — Twin Prime Conjecture. Exact statement over Mathlib's `Nat.Prime`.
+- **[[legendre]]** (`problems/custom-spec/legendre/`) — Legendre's Conjecture. Exact statement over Mathlib's `Nat.Prime`.
