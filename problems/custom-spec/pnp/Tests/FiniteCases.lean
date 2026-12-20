@@ -3,6 +3,7 @@ import Theory.Ground.Basic
 import Theory.Ground.PSubsetNP
 import Theory.Ground.Reductions
 import Theory.Ground.SAT
+import Theory.Ground.SymDTM
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -48,5 +49,20 @@ namespace Tests.FiniteCases
     Theory.Ground.SAT.Literal.mk 1 false,
     Theory.Ground.SAT.Literal.mk 2 false,
     Theory.Ground.SAT.Literal.mk 3 false]]).all (fun c => c.length ≤ 3) == true
+
+-- Concrete check for 8-symbol SymDTM compiler (compileSymDTM)
+private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
+  numStates := 3
+  start := ⟨0, by decide⟩
+  accept := ⟨1, by decide⟩
+  reject := ⟨2, by decide⟩
+  accept_ne_reject := by decide
+  transition := fun _ s =>
+    match s with
+    | Theory.Ground.SymDTM.Sym.b1 => (⟨1, by decide⟩, s, Core.Defs.Move.stay)
+    | _                           => (⟨2, by decide⟩, s, Core.Defs.Move.stay)
+
+#guard Core.Defs.acceptsIn (Theory.Ground.SymDTM.compileSymDTM symAcceptFirstTrue) 200 [true, false] == true
+#guard Core.Defs.acceptsIn (Theory.Ground.SymDTM.compileSymDTM symAcceptFirstTrue) 200 [false, true] == false
 
 end Tests.FiniteCases
