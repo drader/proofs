@@ -11,6 +11,7 @@ Content-oriented catalog of all compiled knowledge pages in `problems/custom-spe
 - [[p-subset-np]] — Observational `TapeEquiv`, 23-state in-place decoder `verifierDTM`, and verified `p_subset_np`.
 - [[karp-reductions-and-np-completeness]] — `PolyBound` algebra, `composeDTM`, `PolyReduces` (`≤_p`), and `npComplete_inP_implies_PEqualsNP`.
 - [[boolean-satisfiability-and-3sat]] — `CNF`/`3-CNF`, finite witnesses, Tseitin splitting (`to3CNF_equisat`), prefix-free `encodeCNF`/`decodeCNF`, and `ThreeSATLang`.
+- [[symdtm-alphabet-compiler]] — 8-symbol `SymDTM` → 3-symbol `DTM` compiler (`compileSymDTM`), quadratic preamble, `≤ 7×` step simulation, and `symDTM_inP`/`symDTM_inNP`.
 - [[three-barriers]] — Relativization, Natural Proofs, and Algebrization barriers.
 - [[active-research-directions]] — GCT, Williams's algorithmic method, meta-complexity, and proof complexity.
 

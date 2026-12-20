@@ -10,3 +10,4 @@ Chronological, append-only log of cross-problem ingests, bridge discoveries, and
 - **2026-12-20 | Setup | Add Twin Primes** — Added `problems/custom-spec/twin-primes/` with exact statement and gap-1 sharpness proof.
 - **2026-12-20 | Setup | Add Legendre** — Added `problems/custom-spec/legendre/` with exact statement and sharpness at `n = 0`.
 - **2026-12-20 | Ingest | P vs NP Ground Theory** — Ingested verified Milestones 1–4a (`DTM`, `P ⊆ NP`, Karp reductions, NP-completeness, `CNF-SAT` & `3-SAT`) into `problems/custom-spec/pnp/wiki/` and linked via root `[[computational-complexity]]`.
+- **2026-12-20 | Ingest | P vs NP `SymDTM` Compiler (`f09d743`)** — Ingested verified Milestone 4b-1 (`SymDTM` → 3-symbol `DTM` compiler, `symDTM_inP`, `symDTM_inNP`) into `problems/custom-spec/pnp/wiki/concepts/symdtm-alphabet-compiler.md` and `raw/milestone-04b1-symdtm-snapshot.md`.
