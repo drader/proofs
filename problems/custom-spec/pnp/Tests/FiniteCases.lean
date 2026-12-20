@@ -6,6 +6,7 @@ import Theory.Ground.SAT
 import Theory.Ground.SymDTM
 import Theory.Ground.SATVerifier
 import Theory.Ground.CookLevinTableau
+import Theory.Barriers.Circuits
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -89,5 +90,13 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
   (Theory.Ground.CookLevinTableau.tableauAssign Theory.Ground.Basic.acceptAllDTM 2 [] []) == true
 #guard (Theory.Ground.CookLevinTableau.tableau3CNF Theory.Ground.Basic.acceptAllDTM 2 0 []).all
   (fun c => c.length ≤ 3) == true
+
+-- Concrete checks for DTM-to-circuit compiler (P ⊆ P/poly)
+#guard Theory.Barriers.Circuits.evalCircuit
+  (Theory.Barriers.Circuits.dtmCircuit Theory.Ground.Basic.acceptAllDTM 2 2)
+  [true, false] == true
+#guard Theory.Barriers.Circuits.evalCircuit
+  (Theory.Barriers.Circuits.dtmCircuit Theory.Ground.Basic.rejectAllDTM 2 2)
+  [true, false] == false
 
 end Tests.FiniteCases
