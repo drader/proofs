@@ -4,6 +4,7 @@ import Theory.Ground.PSubsetNP
 import Theory.Ground.Reductions
 import Theory.Ground.SAT
 import Theory.Ground.SymDTM
+import Theory.Ground.SATVerifier
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -64,5 +65,21 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
 
 #guard Core.Defs.acceptsIn (Theory.Ground.SymDTM.compileSymDTM symAcceptFirstTrue) 200 [true, false] == true
 #guard Core.Defs.acceptsIn (Theory.Ground.SymDTM.compileSymDTM symAcceptFirstTrue) 200 [false, true] == false
+
+-- Concrete checks for 8-symbol 3-SAT verifier (satVerifier)
+#guard Theory.Ground.SymDTM.symAcceptsIn Theory.Ground.SATVerifier.satVerifier 5000
+  (Core.Defs.encodePair (Theory.Ground.SAT.encodeCNF Theory.Ground.SAT.sampleSat3CNF) [true, true, true]) == true
+#guard Theory.Ground.SymDTM.symAcceptsIn Theory.Ground.SATVerifier.satVerifier 5000
+  (Core.Defs.encodePair (Theory.Ground.SAT.encodeCNF Theory.Ground.SAT.sampleUnsat3CNF) [true]) == false
+#guard Theory.Ground.SymDTM.symAcceptsIn Theory.Ground.SATVerifier.satVerifier 5000
+  (Core.Defs.encodePair
+    (Theory.Ground.SAT.encodeCNF
+      [[Theory.Ground.SAT.Literal.mk 0 false,
+        Theory.Ground.SAT.Literal.mk 0 false,
+        Theory.Ground.SAT.Literal.mk 0 false,
+        Theory.Ground.SAT.Literal.mk 0 false]])
+    [true]) == false
+#guard Theory.Ground.SymDTM.symAcceptsIn Theory.Ground.SATVerifier.satVerifier 500
+  (Core.Defs.encodePair (Theory.Ground.SAT.encodeCNF []) []) == true
 
 end Tests.FiniteCases
