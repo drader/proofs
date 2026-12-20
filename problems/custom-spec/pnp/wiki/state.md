@@ -14,6 +14,7 @@
 - `Theory.Ground.SymDTM`: 8-symbol `Sym`/`SymDTM`, 3-bit `symCode`/`decodeSym` (`decodeSym_symCode`), 13-state quadratic preamble (`preamble_reaches_start`), 46-micro-state `≤ 7×` step simulator (`simulate_one_step`, `simulate_steps`), `compileSymDTM_halted_equiv`, **`symDTM_inP`**, **`symDTM_inNP`**
 - `Theory.Ground.SATVerifier`: 126-state 8-symbol `satVerifier`, Phase 0 separator rewind, unary witness shuttle (`run_eval_nat`), clause/CNF verifier (`run_clause_tag`, `run_cnf_tag`), quadratic bound (`satVerifierTime_poly`), `satVerifier_correct`, **`threeSAT_inNP` (`InNP ThreeSATLang`)**
 - `Theory.Ground.CookLevinTableau`: shifted tape-index semantics (`zipperCell`, `zipperCell_moveTape`, `runWithPos`), `tableauCNF`, `tableau3CNF` (`tableau3CNF_is3CNF`), **`tableau3CNF_equisat`**, **`cook_levin_semantic`**
+- `Theory.Barriers.Circuits`: straight-line Boolean circuits (`Gate`, `Circuit`, `evalCircuit`, `InPPoly`), monotonic `CBuilder` combinators, `dtmCircuit` (`dtmCircuit_size_le`, `dtmCircuit_eval`), **`p_subset_ppoly` (`InP L → InPPoly L`)**
 - `Obstructions.Sharpness`: `zero_step_ignores_input`
 
 ## Active Roadmap (Next Milestones)
@@ -25,8 +26,8 @@
    - ~~**5a. Computation tableau & semantic reduction (`cook_levin_semantic`):**~~ Done (`src/Theory/Ground/CookLevinTableau.lean`, commit `cef344e`).
    - **5b (Open Engineering):** Explicit `PolyComputable` DTM emitter for `x ↦ encodeCNF (tableau3CNF ...)` to obtain syntactic `NPComplete ThreeSATLang`.
 6. **Phase 2 (Barriers & Circuit Complexity — IN PROGRESS):**
-   - **6a. Boolean Circuits & `P ⊆ P/poly` (`src/Theory/Barriers/Circuits.lean`)** — Next active step.
-   - **6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`)**.
+   - ~~**6a. Boolean Circuits & `P ⊆ P/poly` (`src/Theory/Barriers/Circuits.lean`):**~~ Done (commit `7b42d5e`, zero warnings).
+   - **6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`)** — Next active step.
    - **6c. Natural Proofs & Algebrization (`src/Obstructions/NaturalProofs.lean`, `Algebrization.lean`)**.
 7. **Phase 3 (Modern Frontier / Partial Results):** Formalize concrete barrier-aware lower-bound subproblems (e.g., restricted circuit classes / proof complexity).
 
@@ -34,4 +35,4 @@
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Phase 2, Step 6a: formalize Boolean circuits (`Circuit`, `InPPoly`) and prove `P ⊆ P/poly` in `src/Theory/Barriers/Circuits.lean` using `CookLevinTableau`'s `zipperCell` and `runWithPos`.
+1. Phase 2, Step 6b: formalize Oracle DTMs (`OracleDTM`, `InPOracle`, `InNPOracle`) and the Baker–Gill–Solovay Relativization Barrier in `src/Obstructions/Relativization.lean`.
