@@ -5,6 +5,7 @@ import Theory.Ground.Reductions
 import Theory.Ground.SAT
 import Theory.Ground.SymDTM
 import Theory.Ground.SATVerifier
+import Theory.Ground.CookLevinTableau
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -81,5 +82,12 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
     [true]) == false
 #guard Theory.Ground.SymDTM.symAcceptsIn Theory.Ground.SATVerifier.satVerifier 500
   (Core.Defs.encodePair (Theory.Ground.SAT.encodeCNF []) []) == true
+
+-- Concrete checks for Cook-Levin tableau CNF & 3-CNF
+#guard Theory.Ground.SAT.evalCNF
+  (Theory.Ground.CookLevinTableau.tableauCNF Theory.Ground.Basic.acceptAllDTM 2 0 [])
+  (Theory.Ground.CookLevinTableau.tableauAssign Theory.Ground.Basic.acceptAllDTM 2 [] []) == true
+#guard (Theory.Ground.CookLevinTableau.tableau3CNF Theory.Ground.Basic.acceptAllDTM 2 0 []).all
+  (fun c => c.length ≤ 3) == true
 
 end Tests.FiniteCases
