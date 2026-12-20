@@ -12,16 +12,17 @@
 - `Theory.Ground.Reductions`: `polyBound_mono`, `polyBound_mul`, `polyBound_pow`, `polyBound_comp`, `computesInTime_output_length`, `composeDTM`, `polyReduces_refl`, `polyReduces_trans`, **`polyReduces_closed_inP` (`L₁ ≤_p L₂ → InP L₂ → InP L₁`)**, `NPComplete`, **`npComplete_inP_implies_PEqualsNP`**, `pNeqNP_implies_npComplete_not_inP`
 - `Theory.Ground.SAT`: `Literal`, `Clause`, `CNF`, `Is3CNF`, `evalLit`/`evalClause`/`evalCNF`, `Satisfiable`, `Satisfiable3CNF`, `satisfiable_iff_fin_assignment`, Tseitin clause splitting (`splitClause`, `to3CNF`, `to3CNF_is3CNF`, **`to3CNF_equisat`**), prefix-free binary encoding (`encodeCNF`, `decodeCNF`, **`decodeCNF_encodeCNF`**, `encodeCNF_injective`), `ThreeSATLang`, and concrete sat/unsat examples (`sampleSat3CNF_in_ThreeSATLang`, `sampleUnsat3CNF_not_in_ThreeSATLang`)
 - `Theory.Ground.SymDTM`: 8-symbol `Sym`/`SymDTM`, 3-bit `symCode`/`decodeSym` (`decodeSym_symCode`), 13-state quadratic preamble (`preamble_reaches_start`), 46-micro-state `≤ 7×` step simulator (`simulate_one_step`, `simulate_steps`), `compileSymDTM_halted_equiv`, **`symDTM_inP`**, **`symDTM_inNP`**
+- `Theory.Ground.SATVerifier`: 126-state 8-symbol `satVerifier`, Phase 0 separator rewind, unary witness shuttle (`run_eval_nat`), clause/CNF verifier (`run_clause_tag`, `run_cnf_tag`), quadratic bound (`satVerifierTime_poly`), `satVerifier_correct`, **`threeSAT_inNP` (`InNP ThreeSATLang`)**
 - `Obstructions.Sharpness`: `zero_step_ignores_input`
 
 ## Active Roadmap (Next Milestones)
 1. ~~**Verify baseline build:**~~ Done (`./scripts/audit.sh` passed).
 2. ~~**Prove `P ⊆ NP`:**~~ Done (`src/Theory/Ground/PSubsetNP.lean`).
 3. ~~**Formalize `PolyBound` closure, Karp reductions (`≤_p`), and NP-completeness:**~~ Done (`src/Theory/Ground/Reductions.lean`).
-4. **Formalize `3-SAT` and prove `3-SAT ∈ NP`:**
+4. ~~**Formalize `3-SAT` and prove `3-SAT ∈ NP`:**~~ Done (`SAT.lean`, `SymDTM.lean`, `SATVerifier.lean`).
    - ~~**4a. CNF / 3-SAT syntax, Tseitin splitting, and prefix-free encoding:**~~ Done (`src/Theory/Ground/SAT.lean`).
    - ~~**4b-1. 8-symbol `SymDTM` → 3-symbol `DTM` compiler:**~~ Done (`src/Theory/Ground/SymDTM.lean`).
-   - **4b-2. Prove `ThreeSATLang ∈ NP`:** Build and verify the polynomial-time verifier `SymDTM` in `src/Theory/Ground/SATVerifier.lean` using `symDTM_inNP`.
+   - ~~**4b-2. Prove `ThreeSATLang ∈ NP`:**~~ Done (`src/Theory/Ground/SATVerifier.lean`, commit `8984120`).
 5. **Phase 1 Completion (Cook–Levin):** Prove `NPComplete ThreeSATLang`.
 6. **Phase 2 (Barriers & Circuit Complexity):** Formalize Boolean circuits (`Circuit`), `P ⊆ P/poly`, oracle DTMs, and the three barriers (Relativization, Natural Proofs, Algebrization) in `Obstructions/` + `Theory/`.
 7. **Phase 3 (Modern Frontier / Partial Results):** Formalize concrete barrier-aware lower-bound subproblems (e.g., restricted circuit classes / proof complexity).
@@ -30,4 +31,4 @@
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Milestone 4b-2: build `src/Theory/Ground/SATVerifier.lean` using `SymDTM` + `symDTM_inNP` to prove `InNP ThreeSATLang`.
+1. Phase 1, Step 5 (Cook–Levin): prove `NPComplete ThreeSATLang` by encoding polynomial-time `DTM` computation tableaux into `3-SAT` via Tseitin splitting (`to3CNF_equisat`) and a polynomial-time reduction `SymDTM` (`symDTM_inP`).
