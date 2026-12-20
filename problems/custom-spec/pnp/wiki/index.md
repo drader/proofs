@@ -13,6 +13,7 @@ Content-oriented catalog of all compiled knowledge pages in `problems/custom-spe
 - [[boolean-satisfiability-and-3sat]] — `CNF`/`3-CNF`, finite witnesses, Tseitin splitting (`to3CNF_equisat`), prefix-free `encodeCNF`/`decodeCNF`, and `ThreeSATLang`.
 - [[symdtm-alphabet-compiler]] — 8-symbol `SymDTM` → 3-symbol `DTM` compiler (`compileSymDTM`), quadratic preamble, `≤ 7×` step simulation, and `symDTM_inP`/`symDTM_inNP`.
 - [[three-sat-in-np]] — 126-state 8-symbol verifier `satVerifier`, quadratic time bound, and verified `threeSAT_inNP : InNP ThreeSATLang`.
+- [[cook-levin-tableau]] — Shifted tape semantics (`zipperCell`, `runWithPos`), `tableau3CNF`, `tableau3CNF_equisat`, and `cook_levin_semantic`.
 - [[three-barriers]] — Relativization, Natural Proofs, and Algebrization barriers.
 - [[active-research-directions]] — GCT, Williams's algorithmic method, meta-complexity, and proof complexity.
 
