@@ -1,19 +1,20 @@
-# Wiki Index
+# Wiki Index — P vs NP
 
-Content-oriented catalog of all compiled knowledge pages in this problem workspace. Agents should read this file first before scanning individual directories.
+Content-oriented catalog of all compiled knowledge pages in `problems/custom-spec/pnp/`.
 
 ## Live State & Logs
-- [[state]] — Current active strategy, open conjectures, blockers, and next concrete step.
-- [[log]] — Chronological session, ingest, query, and audit log.
+- [[state]] — Current active strategy, proved ground lemmas, open milestones, and next step.
+- [[log]] — Chronological session, ingest, and audit log.
 
 ## Concepts (`wiki/concepts/`)
-- *(No concept pages yet. Run `Ingest` on sources in `raw/` to populate.)*
+- [[three-barriers]] — Relativization, Natural Proofs, and Algebrization barriers.
+- [[active-research-directions]] — GCT, Williams's algorithmic method, meta-complexity, and proof complexity.
 
 ## Sources (`wiki/sources/`)
-- *(No ingested sources yet.)*
+- *(Reference note staged in `raw/cook-2000-clay-summary.md`; add papers to `raw/` and run `Ingest`.)*
 
 ## Obstructions (`wiki/obstructions/`)
-- *(Document formalized dead ends from `src/Obstructions/` here.)*
+- [[classic-barriers]] — Formalized and planned barrier proofs in `src/Obstructions/`.
 
 ## Decisions (`wiki/decisions/`)
-- *(Record modeling and Mathlib representation choices here.)*
+- [[model-of-computation]] — Rationale for zipper-tape `Core.Defs.DTM` and future Mathlib `TM2` bridge.

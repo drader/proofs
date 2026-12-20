@@ -1,19 +1,17 @@
 import Core.Defs
 
 /-!
-# Constraints — P vs NP Problem (`[SPEC_DRAFT]`)
+# Constraints — P vs NP
 
-Draft computational model constraints (polynomial-time verifiers and deciders) — [SPEC_DRAFT].
-Every constraint structure defined here MUST have a concrete witness in
-`Tests/NonVacuity.lean`.
+Bundles a decision language together with its NP verification witness so
+intermediate lemmas can operate on well-formed NP languages cleanly.
 -/
 
 namespace Core.Constraints
 
-/-- Draft computational model constraints (polynomial-time verifiers and deciders) — [SPEC_DRAFT]. -/
-structure ComplexityModel where
-  obj : Core.Defs.DecisionProblem
-  /-- Placeholder admissibility constraint (replace with exact Clay hypotheses). -/
-  admissible : 0 < obj.tag
+/-- A language certified to belong to complexity class NP. -/
+structure NPLanguage where
+  lang : Core.Defs.DecisionLanguage
+  in_np : Core.Defs.InNP lang
 
 end Core.Constraints

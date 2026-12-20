@@ -1,16 +1,19 @@
 import Core.Defs
 
 /-!
-# Obstructions — Boundary Sharpness (P vs NP Problem)
+# Obstructions — Boundary Sharpness (P vs NP)
 
-Document why each hypothesis in `Core.Constraints` is necessary.
+Documents why the time bound and state constraints in `Core.Defs` are non-trivial.
 -/
 
 namespace Obstructions.Sharpness
 
-/-- Draft sharpness check: dropping `0 < obj.tag` fails at `tag = 0`. -/
-theorem zero_fails_admissibility :
-    ¬ (0 < (Core.Defs.DecisionProblem.mk 0).tag) := by
-  decide
+open Core.Defs
+
+/-- A machine that runs for 0 steps cannot distinguish two different inputs:
+its final state depends only on `M.start`. -/
+theorem zero_step_ignores_input (M : DTM) (x y : Bitstring) :
+    acceptsIn M 0 x = acceptsIn M 0 y :=
+  rfl
 
 end Obstructions.Sharpness
