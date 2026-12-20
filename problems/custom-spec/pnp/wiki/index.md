@@ -7,11 +7,15 @@ Content-oriented catalog of all compiled knowledge pages in `problems/custom-spe
 - [[log]] — Chronological session, ingest, and audit log.
 
 ## Concepts (`wiki/concepts/`)
+- [[dtm-and-complexity-classes]] — Zipper-tape `DTM`, `PolyBound`, `InP`, `InNP`, `PEqualsNP`/`PNeqNP`, and sharpness baseline.
+- [[p-subset-np]] — Observational `TapeEquiv`, 23-state in-place decoder `verifierDTM`, and verified `p_subset_np`.
+- [[karp-reductions-and-np-completeness]] — `PolyBound` algebra, `composeDTM`, `PolyReduces` (`≤_p`), and `npComplete_inP_implies_PEqualsNP`.
+- [[boolean-satisfiability-and-3sat]] — `CNF`/`3-CNF`, finite witnesses, Tseitin splitting (`to3CNF_equisat`), prefix-free `encodeCNF`/`decodeCNF`, and `ThreeSATLang`.
 - [[three-barriers]] — Relativization, Natural Proofs, and Algebrization barriers.
 - [[active-research-directions]] — GCT, Williams's algorithmic method, meta-complexity, and proof complexity.
 
 ## Sources (`wiki/sources/`)
-- *(Reference note staged in `raw/cook-2000-clay-summary.md`; add papers to `raw/` and run `Ingest`.)*
+- [[cook-2000-clay]] — Compiled notes from `raw/cook-2000-clay-summary.md` mapped to our formalization.
 
 ## Obstructions (`wiki/obstructions/`)
 - [[classic-barriers]] — Formalized and planned barrier proofs in `src/Obstructions/`.

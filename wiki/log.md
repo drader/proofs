@@ -9,3 +9,4 @@ Chronological, append-only log of cross-problem ingests, bridge discoveries, and
 - **2026-12-20 | Setup | Add Goldbach** — Added `problems/custom-spec/goldbach/` with exact statement and sharpness at `n = 2`.
 - **2026-12-20 | Setup | Add Twin Primes** — Added `problems/custom-spec/twin-primes/` with exact statement and gap-1 sharpness proof.
 - **2026-12-20 | Setup | Add Legendre** — Added `problems/custom-spec/legendre/` with exact statement and sharpness at `n = 0`.
+- **2026-12-20 | Ingest | P vs NP Ground Theory** — Ingested verified Milestones 1–4a (`DTM`, `P ⊆ NP`, Karp reductions, NP-completeness, `CNF-SAT` & `3-SAT`) into `problems/custom-spec/pnp/wiki/` and linked via root `[[computational-complexity]]`.

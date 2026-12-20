@@ -7,6 +7,7 @@ Master catalog of all problem workspaces, shared mathematical concepts, and cros
 - [[other-open-problems]] — Open problems outside the Millennium list (currently [[collatz]]).
 
 ## Shared Concepts (`wiki/concepts/`)
+- [[computational-complexity]] — Turing machines, `P`, `NP`, Karp reductions, `3-SAT`, and complexity barriers from `problems/custom-spec/pnp/`.
 - [[l-functions]] — Analytic continuation, zeros, and special values connecting [[riemann]] and [[bsd]].
 - [[cohomology]] — Algebraic, étale, and topological cohomology connecting [[hodge]], [[bsd]], and [[poincare]].
 - [[spectral-and-pde-methods]] — Energy estimates, spectral gaps, and regularity connecting [[navier-stokes]], [[yang-mills]], and [[riemann]].
