@@ -7,6 +7,7 @@ import Theory.Ground.SymDTM
 import Theory.Ground.SATVerifier
 import Theory.Ground.CookLevinTableau
 import Theory.Barriers.Circuits
+import Obstructions.Relativization
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -98,5 +99,18 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
 #guard Theory.Barriers.Circuits.evalCircuit
   (Theory.Barriers.Circuits.dtmCircuit Theory.Ground.Basic.rejectAllDTM 2 2)
   [true, false] == false
+
+-- Concrete checks for Baker–Gill–Solovay relativization primitives
+#guard Obstructions.Relativization.decQuery
+  (Obstructions.Relativization.encQuery 3 1 2 [true, false] 4) ==
+  some (3, 1, 2, [true, false], 4)
+#guard Obstructions.Relativization.oracleAcceptsIn
+  Obstructions.Relativization.bgsVerifier
+  (fun y => y == [true, false]) 200
+  (Core.Defs.encodePair [false, false] [true, false]) == true
+#guard Obstructions.Relativization.oracleAcceptsIn
+  Obstructions.Relativization.bgsVerifier
+  (fun y => y == [true, false]) 200
+  (Core.Defs.encodePair [false] [true, false]) == false
 
 end Tests.FiniteCases
