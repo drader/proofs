@@ -18,6 +18,7 @@
 - `Obstructions.Sharpness`: `zero_step_ignores_input`
 - `Obstructions.Relativization`: `OracleDTM`, `InPOracle`, `InNPOracle`, `PEqNPOracle`, `runOracle_agree`, `decodeOracleDTM_encodeOracleDTM`, `enumTriple_surj`, `bgsLang_inNPOracle`, **`exists_oracle_P_neq_NP`**, `univOracle_encQuery`, `padDecider_spec`, **`exists_oracle_P_eq_NP`**, **`baker_gill_solovay`**
 - `Obstructions.NaturalProofs`: `allTruthTables`, `countProp`, `IsLarge`, `IsPConstructive`, `IsCircuitConstructive`, `isPConstructive_implies_circuitConstructive`, `IsUsefulAgainstPPoly`, `fixSeed` (`fixSeed_size`, `fixSeed_eval`), `PolyPRF`, **`razborov_rudich_barrier`**, **`razborov_rudich_p_constructive`**, `constTrueProp_large_and_constructive`
+- `Obstructions.Algebrization`: `embedBool`, `eqTerm`/`eqProd`, `mleEval` (`mleEval_boolean`, `mleEval_disjoint_or`), `encAlgQuery`/`decAlgQuery`, `mleOracle` (`mleOracle_bool`, `mleOracle_alg`), `prefixFalseDTM` (`inPOracle_of_embed_false`, `inNPOracle_of_embed_false`), **`exists_alg_collapse`**, **`exists_alg_separation`**, **`algebrization_barrier`**
 
 ## Active Roadmap (Next Milestones)
 1. ~~**Verify baseline build:**~~ Done (`./scripts/audit.sh` passed).
@@ -27,15 +28,15 @@
 5. **Phase 1 Completion (Cook–Levin):**
    - ~~**5a. Computation tableau & semantic reduction (`cook_levin_semantic`):**~~ Done (`src/Theory/Ground/CookLevinTableau.lean`, commit `cef344e`).
    - **5b (Open Engineering):** Explicit `PolyComputable` DTM emitter for `x ↦ encodeCNF (tableau3CNF ...)` to obtain syntactic `NPComplete ThreeSATLang`.
-6. **Phase 2 (Barriers & Circuit Complexity — IN PROGRESS):**
+6. ~~**Phase 2 (Barriers & Circuit Complexity — COMPLETE):**~~
    - ~~**6a. Boolean Circuits & `P ⊆ P/poly` (`src/Theory/Barriers/Circuits.lean`):**~~ Done (commit `7b42d5e`, zero warnings).
-   - ~~**6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`)**~~: Done (commit `2b4a0ce`).
-   - ~~**6c-1. Natural Proofs (`src/Obstructions/NaturalProofs.lean`)**~~: Done (commit `2689d93`, zero warnings).
-   - **6c-2. Algebrization (`src/Obstructions/Algebrization.lean`)** — Next active step.
-7. **Phase 3 (Modern Frontier / Partial Results):** Formalize concrete barrier-aware lower-bound subproblems (e.g., restricted circuit classes / proof complexity).
+   - ~~**6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`):**~~ Done (commit `2b4a0ce`).
+   - ~~**6c-1. Natural Proofs (`src/Obstructions/NaturalProofs.lean`):**~~ Done (commit `2689d93`, zero warnings).
+   - ~~**6c-2. Algebrization (`src/Obstructions/Algebrization.lean`):**~~ Done (commit `013c8a3`, zero warnings).
+7. **Phase 3 (Modern Frontier / Partial Results):** Formalize concrete barrier-aware lower-bound subproblems (e.g., restricted circuit classes / proof complexity), or close Milestone 5b (syntactic `NPComplete ThreeSATLang` DTM emitter).
 
 ## Open Conjectures & Literature Obligations
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Phase 2, Step 6c-2: formalize the Aaronson–Wigderson Algebrization barrier (`src/Obstructions/Algebrization.lean`) — low-degree algebraic oracle extensions and algebrizing separation/collapse.
+1. Choose between Phase 3 (concrete restricted circuit lower bounds / proof complexity), Milestone 5b (Cook–Levin syntactic `NPComplete ThreeSATLang` DTM emitter), or end-of-phase linter warning cleanup.
