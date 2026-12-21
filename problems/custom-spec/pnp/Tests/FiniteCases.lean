@@ -12,6 +12,7 @@ import Obstructions.NaturalProofs
 import Obstructions.Algebrization
 import Theory.Frontier.ResolutionPHP
 import Theory.Frontier.CircuitLowerBounds
+import Theory.Frontier.BSWWidthSize
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -151,5 +152,14 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
 #guard Theory.Frontier.CircuitLowerBounds.parityBits [true, false, true, true] == true
 #guard Theory.Frontier.CircuitLowerBounds.parityBits
   (Theory.Frontier.CircuitLowerBounds.flipBit [true, false, true, true] 2) == false
+
+-- Concrete checks for General (DAG) Resolution & BSW Size–Width primitives
+#guard Theory.Frontier.BSWWidthSize.php1_dag_refutation.size == 5
+#guard Theory.Frontier.BSWWidthSize.php1_dag_refutation.width == 2
+#guard Theory.Frontier.BSWWidthSize.clauseWidth
+  [Theory.Ground.SAT.Literal.mk 0 false,
+   Theory.Ground.SAT.Literal.mk 0 false,
+   Theory.Ground.SAT.Literal.mk 1 true] == 2
+#guard (Theory.Frontier.BSWWidthSize.allLits [0, 1, 2]).length == 6
 
 end Tests.FiniteCases
