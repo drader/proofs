@@ -10,6 +10,7 @@ import Theory.Barriers.Circuits
 import Obstructions.Relativization
 import Obstructions.NaturalProofs
 import Obstructions.Algebrization
+import Theory.Frontier.ResolutionPHP
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -136,5 +137,11 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
   (Obstructions.Algebrization.encAlgQuery 2 5 [2, 3] 0) == some (2, 5, [2, 3], 0)
 #guard Obstructions.Algebrization.mleOracle (fun x => x == [true, false])
   (true :: Obstructions.Algebrization.encAlgQuery 2 5 [2, 3] 0) == true
+
+-- Concrete checks for Proof Complexity: Tree-Like Resolution & PHP_n
+#guard (Theory.Frontier.ResolutionPHP.phpCNF 1).length == 3
+#guard (Theory.Frontier.ResolutionPHP.phpCNF 2).length == 9
+#guard Theory.Frontier.ResolutionPHP.php1_refutation.leaves == 3
+#guard Theory.Frontier.ResolutionPHP.php1_refutation.size == 5
 
 end Tests.FiniteCases
