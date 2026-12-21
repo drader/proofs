@@ -16,6 +16,7 @@
 - `Theory.Ground.CookLevinTableau`: shifted tape-index semantics (`zipperCell`, `zipperCell_moveTape`, `runWithPos`), `tableauCNF`, `tableau3CNF` (`tableau3CNF_is3CNF`), **`tableau3CNF_equisat`**, **`cook_levin_semantic`**
 - `Theory.Barriers.Circuits`: straight-line Boolean circuits (`Gate`, `Circuit`, `evalCircuit`, `InPPoly`), monotonic `CBuilder` combinators, `dtmCircuit` (`dtmCircuit_size_le`, `dtmCircuit_eval`), **`p_subset_ppoly` (`InP L → InPPoly L`)**
 - `Obstructions.Sharpness`: `zero_step_ignores_input`
+- `Obstructions.Relativization`: `OracleDTM`, `InPOracle`, `InNPOracle`, `PEqNPOracle`, `runOracle_agree`, `decodeOracleDTM_encodeOracleDTM`, `enumTriple_surj`, `bgsLang_inNPOracle`, **`exists_oracle_P_neq_NP`**, `univOracle_encQuery`, `padDecider_spec`, **`exists_oracle_P_eq_NP`**, **`baker_gill_solovay`**
 
 ## Active Roadmap (Next Milestones)
 1. ~~**Verify baseline build:**~~ Done (`./scripts/audit.sh` passed).
@@ -27,12 +28,12 @@
    - **5b (Open Engineering):** Explicit `PolyComputable` DTM emitter for `x ↦ encodeCNF (tableau3CNF ...)` to obtain syntactic `NPComplete ThreeSATLang`.
 6. **Phase 2 (Barriers & Circuit Complexity — IN PROGRESS):**
    - ~~**6a. Boolean Circuits & `P ⊆ P/poly` (`src/Theory/Barriers/Circuits.lean`):**~~ Done (commit `7b42d5e`, zero warnings).
-   - **6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`)** — Next active step.
-   - **6c. Natural Proofs & Algebrization (`src/Obstructions/NaturalProofs.lean`, `Algebrization.lean`)**.
+   - ~~**6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`)**~~: Done (commit `2b4a0ce`).
+   - **6c. Natural Proofs & Algebrization (`src/Obstructions/NaturalProofs.lean`, `Algebrization.lean`)** — Next active step.
 7. **Phase 3 (Modern Frontier / Partial Results):** Formalize concrete barrier-aware lower-bound subproblems (e.g., restricted circuit classes / proof complexity).
 
 ## Open Conjectures & Literature Obligations
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Phase 2, Step 6b: formalize Oracle DTMs (`OracleDTM`, `InPOracle`, `InNPOracle`) and the Baker–Gill–Solovay Relativization Barrier in `src/Obstructions/Relativization.lean`.
+1. Phase 2, Step 6c: formalize the Razborov–Rudich Natural Proofs barrier (`src/Obstructions/NaturalProofs.lean`) over `Theory.Barriers.Circuits` (and subsequently Aaronson–Wigderson Algebrization in `src/Obstructions/Algebrization.lean`).
