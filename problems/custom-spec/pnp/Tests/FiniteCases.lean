@@ -9,6 +9,7 @@ import Theory.Ground.CookLevinTableau
 import Theory.Barriers.Circuits
 import Obstructions.Relativization
 import Obstructions.NaturalProofs
+import Obstructions.Algebrization
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -125,5 +126,15 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
   (Obstructions.NaturalProofs.fixSeed (m := 1) (n := 1)
     { gates := [Theory.Barriers.Circuits.Gate.and 0 1], output := 2 } [false])
   [true] == false
+
+-- Concrete checks for Aaronson–Wigderson Algebrization primitives
+#guard Obstructions.Algebrization.mleEval (fun x => x == [true, false]) 2 5 [1, 0] == 1
+#guard Obstructions.Algebrization.mleEval (fun x => x == [true, false]) 2 5 [0, 1] == 0
+-- Non-Boolean point (2, 3) mod 5: eqTerm(5,2,true)=2, eqTerm(5,3,false)=3 -> 2*3 mod 5 = 1
+#guard Obstructions.Algebrization.mleEval (fun x => x == [true, false]) 2 5 [2, 3] == 1
+#guard Obstructions.Algebrization.decAlgQuery
+  (Obstructions.Algebrization.encAlgQuery 2 5 [2, 3] 0) == some (2, 5, [2, 3], 0)
+#guard Obstructions.Algebrization.mleOracle (fun x => x == [true, false])
+  (true :: Obstructions.Algebrization.encAlgQuery 2 5 [2, 3] 0) == true
 
 end Tests.FiniteCases
