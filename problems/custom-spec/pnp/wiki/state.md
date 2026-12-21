@@ -21,6 +21,7 @@
 - `Obstructions.Algebrization`: `embedBool`, `eqTerm`/`eqProd`, `mleEval` (`mleEval_boolean`, `mleEval_disjoint_or`), `encAlgQuery`/`decAlgQuery`, `mleOracle` (`mleOracle_bool`, `mleOracle_alg`), `prefixFalseDTM` (`inPOracle_of_embed_false`, `inNPOracle_of_embed_false`), **`exists_alg_collapse`**, **`exists_alg_separation`**, **`algebrization_barrier`**
 - `Theory.Frontier.ResolutionPHP`: `TreeRes`, `TreeResRefutation`, `TreeRes.leaves`/`TreeRes.size`, `treeRes_derives_sound`, **`treeRes_sound`**, `phpCNF`, `phpCNF_size_le`, **`phpCNF_unsat`**, `php1_refutation`, eager-matching adversary (`AdvState`, `ValidState`, `treeRes_php_leaves_ge`), **`treeRes_php_lower_bound`** (`2 ^ (n / 2) ≤ π.leaves ∧ 2 ^ (n / 2 + 1) - 1 ≤ π.size`)
 - `Theory.Frontier.CircuitLowerBounds`: `allBoolLists`, `bitstringIdx`, `exists_mem_not_mem_of_nodup_lt`, `allNormGates`, `allNormCircuits`, `normCircuit` (`evalCircuit_normCircuit`), **`shannon_counting`**, **`shannon_exponential_lower_bound`** (`∀ n ≥ 5, ∃ f, ∀ C, 2 ^ n / (4 * n) < circuitSize C`), `parityBits`, `flipBit`, `Term`/`DNF`, **`parity_dnf_lower_bound`** (`2 ^ (n - 1) ≤ d.length`), `dualDNF`, **`parity_cnf_lower_bound`** (`2 ^ (n - 1) ≤ φ.length`)
+- `Theory.Frontier.BSWWidthSize`: `clauseWidth`, `cnfWidth`, `DagDer`, `DagResRefutation`, **`dagRes_sound`**, `treeRes_to_dagRes`, `restrictCNF`, `dagDer_restrict`, `dagDer_addLit`, `dagDer_of_unit_and_restrict`, `project_dagRes_vars`, **`bsw_dag_size_width`**, **`bsw_dag_size_lower_bound`**, **`bsw_dag_exp_lower_bound`** (`2 ^ q ≤ π.size`), **`bsw_tree_size_width`**, **`bsw_tree_size_lower_bound`** (`2 ^ d ≤ π.leaves`)
 
 ## Active Roadmap (Next Milestones)
 1. ~~**Verify baseline build:**~~ Done (`./scripts/audit.sh` passed).
@@ -38,10 +39,11 @@
 7. **Phase 3 (Modern Frontier / Unconditional Lower Bounds — IN PROGRESS):**
    - ~~**7a. Proof Complexity — Tree-Like Resolution & `PHP_n` Lower Bound (`src/Theory/Frontier/ResolutionPHP.lean`):**~~ Done (commit `84f17de`, zero warnings).
    - ~~**7b. Unconditional Circuit Lower Bounds — Shannon Counting & `PARITY_n` Depth-2 DNF/CNF (`src/Theory/Frontier/CircuitLowerBounds.lean`):**~~ Done (commit `36b75cc`, zero warnings).
-   - **7c (Optional Next):** Further Phase 3 frontier (e.g., Deterministic Time Hierarchy Theorem, monotone circuit separation, or P-completeness), end-of-project linter warning cleanup (`SATVerifier.lean`, `CookLevinTableau.lean`, `Relativization.lean`), or revisiting parked **Milestone 5b**.
+   - ~~**7c. General (DAG) Resolution & Ben-Sasson–Wigderson Size–Width Trade-off (`src/Theory/Frontier/BSWWidthSize.lean`):**~~ Done (commit `694bd14`, zero warnings).
+   - **Next Options:** Milestone 7d (e.g., Deterministic Time Hierarchy Theorem or Tseitin/expansion width lower bound feeding `bsw_dag_exp_lower_bound`), end-of-project linter warning cleanup (`SATVerifier.lean`, `CookLevinTableau.lean`, `Relativization.lean`), or revisiting parked **Milestone 5b** (`NPComplete ThreeSATLang`).
 
 ## Open Conjectures & Literature Obligations
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Choose the next target with the user: **Milestone 7c** (further Phase 3 frontier), **end-of-project linter warning cleanup**, or revisiting parked **Milestone 5b**.
+1. Choose the next target with the user: **Milestone 7d**, **end-of-project linter warning cleanup**, or revisiting parked **Milestone 5b**.
