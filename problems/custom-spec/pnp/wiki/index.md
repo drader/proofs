@@ -15,6 +15,7 @@ Content-oriented catalog of all compiled knowledge pages in `problems/custom-spe
 - [[three-sat-in-np]] — 126-state 8-symbol verifier `satVerifier`, quadratic time bound, and verified `threeSAT_inNP : InNP ThreeSATLang`.
 - [[cook-levin-tableau]] — Shifted tape semantics (`zipperCell`, `runWithPos`), `tableau3CNF`, `tableau3CNF_equisat`, and `cook_levin_semantic`.
 - [[boolean-circuits-and-ppoly]] — Straight-line Boolean circuits (`Circuit`, `InPPoly`), monotonic `CBuilder` combinators, `dtmCircuit`, and verified `p_subset_ppoly`.
+- [[proof-complexity-resolution-php]] — Tree-like Resolution (`TreeRes`, `treeRes_sound`), `phpCNF` (`phpCNF_size_le`, `phpCNF_unsat`), eager-matching adversary, and verified `treeRes_php_lower_bound` (`2^(n/2)`).
 - [[three-barriers]] — Relativization, Natural Proofs, and Algebrization barriers.
 - [[active-research-directions]] — GCT, Williams's algorithmic method, meta-complexity, and proof complexity.
 

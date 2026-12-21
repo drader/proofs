@@ -19,6 +19,7 @@
 - `Obstructions.Relativization`: `OracleDTM`, `InPOracle`, `InNPOracle`, `PEqNPOracle`, `runOracle_agree`, `decodeOracleDTM_encodeOracleDTM`, `enumTriple_surj`, `bgsLang_inNPOracle`, **`exists_oracle_P_neq_NP`**, `univOracle_encQuery`, `padDecider_spec`, **`exists_oracle_P_eq_NP`**, **`baker_gill_solovay`**
 - `Obstructions.NaturalProofs`: `allTruthTables`, `countProp`, `IsLarge`, `IsPConstructive`, `IsCircuitConstructive`, `isPConstructive_implies_circuitConstructive`, `IsUsefulAgainstPPoly`, `fixSeed` (`fixSeed_size`, `fixSeed_eval`), `PolyPRF`, **`razborov_rudich_barrier`**, **`razborov_rudich_p_constructive`**, `constTrueProp_large_and_constructive`
 - `Obstructions.Algebrization`: `embedBool`, `eqTerm`/`eqProd`, `mleEval` (`mleEval_boolean`, `mleEval_disjoint_or`), `encAlgQuery`/`decAlgQuery`, `mleOracle` (`mleOracle_bool`, `mleOracle_alg`), `prefixFalseDTM` (`inPOracle_of_embed_false`, `inNPOracle_of_embed_false`), **`exists_alg_collapse`**, **`exists_alg_separation`**, **`algebrization_barrier`**
+- `Theory.Frontier.ResolutionPHP`: `TreeRes`, `TreeResRefutation`, `TreeRes.leaves`/`TreeRes.size`, `treeRes_derives_sound`, **`treeRes_sound`**, `phpCNF`, `phpCNF_size_le`, **`phpCNF_unsat`**, `php1_refutation`, eager-matching adversary (`AdvState`, `ValidState`, `treeRes_php_leaves_ge`), **`treeRes_php_lower_bound`** (`2 ^ (n / 2) ≤ π.leaves ∧ 2 ^ (n / 2 + 1) - 1 ≤ π.size`)
 
 ## Active Roadmap (Next Milestones)
 1. ~~**Verify baseline build:**~~ Done (`./scripts/audit.sh` passed).
@@ -27,16 +28,18 @@
 4. ~~**Formalize `3-SAT` and prove `3-SAT ∈ NP`:**~~ Done (`SAT.lean`, `SymDTM.lean`, `SATVerifier.lean`).
 5. **Phase 1 Completion (Cook–Levin):**
    - ~~**5a. Computation tableau & semantic reduction (`cook_levin_semantic`):**~~ Done (`src/Theory/Ground/CookLevinTableau.lean`, commit `cef344e`).
-   - **5b (Open Engineering):** Explicit `PolyComputable` DTM emitter for `x ↦ encodeCNF (tableau3CNF ...)` to obtain syntactic `NPComplete ThreeSATLang`.
+   - **5b (Parked until after Phase 3):** Explicit `PolyComputable` DTM emitter for `x ↦ encodeCNF (tableau3CNF ...)` to obtain syntactic `NPComplete ThreeSATLang`.
 6. ~~**Phase 2 (Barriers & Circuit Complexity — COMPLETE):**~~
    - ~~**6a. Boolean Circuits & `P ⊆ P/poly` (`src/Theory/Barriers/Circuits.lean`):**~~ Done (commit `7b42d5e`, zero warnings).
    - ~~**6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`):**~~ Done (commit `2b4a0ce`).
    - ~~**6c-1. Natural Proofs (`src/Obstructions/NaturalProofs.lean`):**~~ Done (commit `2689d93`, zero warnings).
    - ~~**6c-2. Algebrization (`src/Obstructions/Algebrization.lean`):**~~ Done (commit `013c8a3`, zero warnings).
-7. **Phase 3 (Modern Frontier / Partial Results):** Formalize concrete barrier-aware lower-bound subproblems (e.g., restricted circuit classes / proof complexity), or close Milestone 5b (syntactic `NPComplete ThreeSATLang` DTM emitter).
+7. **Phase 3 (Modern Frontier / Unconditional Lower Bounds — IN PROGRESS):**
+   - ~~**7a. Proof Complexity — Tree-Like Resolution & `PHP_n` Lower Bound (`src/Theory/Frontier/ResolutionPHP.lean`):**~~ Done (commit `84f17de`, zero warnings).
+   - **7b (Next):** Circuit Lower Bounds — Shannon's counting lower bound over `Theory.Barriers.Circuits.Circuit` (`∃ f, ∀ C, C.size ≥ 2^n / (c * n)`), explicit `2^(n-1)` depth-2 DNF/CNF lower bound for `PARITY_n`, and monotone/restricted circuit separations.
 
 ## Open Conjectures & Literature Obligations
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Choose between Phase 3 (concrete restricted circuit lower bounds / proof complexity), Milestone 5b (Cook–Levin syntactic `NPComplete ThreeSATLang` DTM emitter), or end-of-phase linter warning cleanup.
+1. Proceed to **Milestone 7b** (unconditional circuit lower bounds: Shannon counting bound over `Circuit` and/or explicit `2^(n-1)` depth-2 DNF/CNF lower bound for `PARITY_n`).
