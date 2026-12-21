@@ -14,6 +14,7 @@ import Theory.Frontier.ResolutionPHP
 import Theory.Frontier.CircuitLowerBounds
 import Theory.Frontier.BSWWidthSize
 import Theory.Frontier.DAGResolutionLowerBound
+import Theory.Frontier.TimeHierarchy
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -169,5 +170,17 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
 #guard Theory.Frontier.BSWWidthSize.cnfWidth Theory.Frontier.DAGResolutionLowerBound.triangleTseitin == 2
 #guard Theory.Frontier.DAGResolutionLowerBound.totalCharge
   Theory.Frontier.DAGResolutionLowerBound.singleOddCharge 5 == true
+
+-- Concrete checks for Deterministic Time Hierarchy (`TimeHierarchy`) primitives
+#guard Core.Defs.acceptsIn
+  (Theory.Frontier.TimeHierarchy.flipDTM Theory.Ground.Basic.acceptAllDTM) 0 [] == false
+#guard Core.Defs.acceptsIn
+  (Theory.Frontier.TimeHierarchy.flipDTM Theory.Ground.Basic.rejectAllDTM) 0 [] == true
+#guard Core.Defs.acceptsIn
+  (Theory.Frontier.TimeHierarchy.decodeDTM 0) 0 [] == false
+#guard match Theory.Frontier.TimeHierarchy.decPrefixedDTM
+    (Core.Defs.encodePair (Obstructions.Relativization.encUnary 0) [true, false]) with
+  | some M => Core.Defs.haltsIn M 0 []
+  | none => false
 
 end Tests.FiniteCases
