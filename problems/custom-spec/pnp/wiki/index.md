@@ -24,6 +24,7 @@ Content-oriented catalog of all compiled knowledge pages in `problems/custom-spe
 ## Obstructions (`wiki/obstructions/`)
 - [[classic-barriers]] — Formalized and planned barrier proofs in `src/Obstructions/`.
 - [[relativization-barrier]] — Oracle DTMs (`OracleDTM`, `InPOracle`, `InNPOracle`), `diagOracle`, `univOracle`/`padDecider`, and verified `baker_gill_solovay`.
+- [[natural-proofs-barrier]] — Truth-table counting, `IsLarge`/`IsCircuitConstructive`/`IsUsefulAgainstPPoly`, `fixSeed`, `PolyPRF`, and verified `razborov_rudich_barrier`.
 
 ## Decisions (`wiki/decisions/`)
 - [[model-of-computation]] — Rationale for zipper-tape `Core.Defs.DTM` and future Mathlib `TM2` bridge.
