@@ -11,6 +11,7 @@ import Obstructions.Relativization
 import Obstructions.NaturalProofs
 import Obstructions.Algebrization
 import Theory.Frontier.ResolutionPHP
+import Theory.Frontier.CircuitLowerBounds
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -143,5 +144,12 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
 #guard (Theory.Frontier.ResolutionPHP.phpCNF 2).length == 9
 #guard Theory.Frontier.ResolutionPHP.php1_refutation.leaves == 3
 #guard Theory.Frontier.ResolutionPHP.php1_refutation.size == 5
+
+-- Concrete checks for Unconditional Circuit Lower Bounds (Shannon & PARITY_n)
+#guard (Theory.Frontier.CircuitLowerBounds.allNormGates 2).length == 26
+#guard (Theory.Frontier.CircuitLowerBounds.allNormCircuits 1 1).length == 78
+#guard Theory.Frontier.CircuitLowerBounds.parityBits [true, false, true, true] == true
+#guard Theory.Frontier.CircuitLowerBounds.parityBits
+  (Theory.Frontier.CircuitLowerBounds.flipBit [true, false, true, true] 2) == false
 
 end Tests.FiniteCases
