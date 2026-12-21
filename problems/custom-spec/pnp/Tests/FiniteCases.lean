@@ -8,6 +8,7 @@ import Theory.Ground.SATVerifier
 import Theory.Ground.CookLevinTableau
 import Theory.Barriers.Circuits
 import Obstructions.Relativization
+import Obstructions.NaturalProofs
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -112,5 +113,17 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
   Obstructions.Relativization.bgsVerifier
   (fun y => y == [true, false]) 200
   (Core.Defs.encodePair [false] [true, false]) == false
+
+-- Concrete checks for Razborov–Rudich Natural Proofs primitives
+#guard (Obstructions.NaturalProofs.allTruthTables 2).length == 16
+#guard Obstructions.NaturalProofs.countProp 2 Obstructions.NaturalProofs.constTrueProp == 16
+#guard Theory.Barriers.Circuits.evalCircuit
+  (Obstructions.NaturalProofs.fixSeed (m := 1) (n := 1)
+    { gates := [Theory.Barriers.Circuits.Gate.and 0 1], output := 2 } [true])
+  [true] == true
+#guard Theory.Barriers.Circuits.evalCircuit
+  (Obstructions.NaturalProofs.fixSeed (m := 1) (n := 1)
+    { gates := [Theory.Barriers.Circuits.Gate.and 0 1], output := 2 } [false])
+  [true] == false
 
 end Tests.FiniteCases
