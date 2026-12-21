@@ -13,6 +13,7 @@ import Obstructions.Algebrization
 import Theory.Frontier.ResolutionPHP
 import Theory.Frontier.CircuitLowerBounds
 import Theory.Frontier.BSWWidthSize
+import Theory.Frontier.DAGResolutionLowerBound
 
 /-!
 # Tests — Computational Sanity Checks (P vs NP)
@@ -161,5 +162,12 @@ private def symAcceptFirstTrue : Theory.Ground.SymDTM.SymDTM where
    Theory.Ground.SAT.Literal.mk 0 false,
    Theory.Ground.SAT.Literal.mk 1 true] == 2
 #guard (Theory.Frontier.BSWWidthSize.allLits [0, 1, 2]).length == 6
+
+-- Concrete checks for Tseitin Formulas & General (DAG) Resolution Lower Bound
+#guard (Theory.Frontier.DAGResolutionLowerBound.completeGraph 4).edges.length == 6
+#guard Theory.Frontier.DAGResolutionLowerBound.triangleTseitin.length == 6
+#guard Theory.Frontier.BSWWidthSize.cnfWidth Theory.Frontier.DAGResolutionLowerBound.triangleTseitin == 2
+#guard Theory.Frontier.DAGResolutionLowerBound.totalCharge
+  Theory.Frontier.DAGResolutionLowerBound.singleOddCharge 5 == true
 
 end Tests.FiniteCases
