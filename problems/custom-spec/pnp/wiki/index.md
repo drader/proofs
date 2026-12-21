@@ -19,6 +19,7 @@ Content-oriented catalog of all compiled knowledge pages in `problems/custom-spe
 - [[unconditional-circuit-lower-bounds]] — Circuit normalization, Shannon's counting lower bound (`shannon_exponential_lower_bound`: `2^n / (4n)`), and explicit `2^(n-1)` depth-2 DNF/CNF lower bounds for `PARITY_n` (`parity_dnf_lower_bound`, `parity_cnf_lower_bound`).
 - [[dag-resolution-bsw-width-size]] — General (DAG-like) Resolution (`DagDer`, `dagRes_sound`, `treeRes_to_dagRes`) and Ben-Sasson–Wigderson (2001) Size–Width Trade-off Theorems (`bsw_dag_size_width`, `bsw_dag_exp_lower_bound`, `bsw_tree_size_lower_bound`).
 - [[dag-resolution-tseitin-lower-bound]] — Tseitin formulas on expanding graphs (`FinGraph`, `tseitinCNF_unsat`, `satSubset_of_proper`), BSW width lower bound (`tseitin_dag_width_lower_bound`), and zero-hypothesis unconditional exponential General DAG Resolution lower bound on `K_n` (`completeGraph_tseitin_dag_exp_lower_bound`: `2^((n/3)^2 / 52)`).
+- [[deterministic-time-hierarchy]] — Exponential time (`ExpBound`, `InEXP`, `p_subset_exp`, `symDTM_inEXP`), complement closure (`flipDTM`, `inP_compl`, `inEXP_compl`), effective `DTM` coding (`decodeDTM_encodeDTM`), unconditional `diagLang_not_inP`, and modular `p_ssubset_exp_of_universal` / `hartmanis_stearns_abstract`.
 - [[three-barriers]] — Relativization, Natural Proofs, and Algebrization barriers.
 - [[active-research-directions]] — GCT, Williams's algorithmic method, meta-complexity, and proof complexity.
 

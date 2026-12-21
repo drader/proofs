@@ -23,6 +23,7 @@
 - `Theory.Frontier.CircuitLowerBounds`: `allBoolLists`, `bitstringIdx`, `exists_mem_not_mem_of_nodup_lt`, `allNormGates`, `allNormCircuits`, `normCircuit` (`evalCircuit_normCircuit`), **`shannon_counting`**, **`shannon_exponential_lower_bound`** (`∀ n ≥ 5, ∃ f, ∀ C, 2 ^ n / (4 * n) < circuitSize C`), `parityBits`, `flipBit`, `Term`/`DNF`, **`parity_dnf_lower_bound`** (`2 ^ (n - 1) ≤ d.length`), `dualDNF`, **`parity_cnf_lower_bound`** (`2 ^ (n - 1) ≤ φ.length`)
 - `Theory.Frontier.BSWWidthSize`: `clauseWidth`, `cnfWidth`, `DagDer`, `DagResRefutation`, **`dagRes_sound`**, `treeRes_to_dagRes`, `restrictCNF`, `dagDer_restrict`, `dagDer_addLit`, `dagDer_of_unit_and_restrict`, `project_dagRes_vars`, **`bsw_dag_size_width`**, **`bsw_dag_size_lower_bound`**, **`bsw_dag_exp_lower_bound`** (`2 ^ q ≤ π.size`), **`bsw_tree_size_width`**, **`bsw_tree_size_lower_bound`** (`2 ^ d ≤ π.leaves`)
 - `Theory.Frontier.DAGResolutionLowerBound`: `FinGraph`, `incidentEdges`, `parityCNF` (`evalCNF_parityCNF`, `parityCNF_width_le`), `tseitinCNF` (`evalCNF_tseitinCNF`, **`tseitinCNF_unsat`**), `boundaryEdges`, `IsConnected`, `flipEdge`, **`satSubset_of_proper`**, `HasWitness`, **`tseitin_dag_width_lower_bound`**, **`tseitin_dag_exp_lower_bound`**, **`tseitin_tree_exp_lower_bound`**, `completeGraph` (`completeEdges_length`, `completeGraph_deg_le`, `completeGraph_boundary_ge`, `completeGraph_connected`), **`completeGraph_tseitin_dag_exp_lower_bound`** (`2 ^ ((n / 3) ^ 2 / 52) ≤ π.size` for `n ≥ 21`), `triangleTseitin_unsat`
+- `Theory.Frontier.TimeHierarchy`: `ExpBound`, `InEXP`, `expBound_const`/`expBound_of_polyBound`/`expBound_add`/`expBound_mul`, **`p_subset_exp`**, **`symDTM_inEXP`**, `flipDTM` (`haltsIn_flipDTM`, `acceptsIn_flipDTM_iff`, **`inP_compl`**, **`inEXP_compl`**), `haltsIn_mono`, `encodeDTM`/`decodeDTM` (**`decodeDTM_encodeDTM`**, `enumDTMTriple_surj`), `encPrefixedDTM`/`decPrefixedDTM` (`decPrefixedDTM_encPrefixedDTM`), `diagLang`, **`diagLang_not_inP`** (unconditional), `UniversalDTMSimulator`, `diagLang_inEXP_of_universal`, **`p_ssubset_exp_of_universal`**, **`hartmanis_stearns_abstract`**
 
 ## Active Roadmap (Next Milestones)
 1. ~~**Verify baseline build:**~~ Done (`./scripts/audit.sh` passed).
@@ -37,15 +38,18 @@
    - ~~**6b. Oracle DTMs & Baker–Gill–Solovay Relativization (`src/Obstructions/Relativization.lean`):**~~ Done (commit `2b4a0ce`).
    - ~~**6c-1. Natural Proofs (`src/Obstructions/NaturalProofs.lean`):**~~ Done (commit `2689d93`, zero warnings).
    - ~~**6c-2. Algebrization (`src/Obstructions/Algebrization.lean`):**~~ Done (commit `013c8a3`, zero warnings).
-7. **Phase 3 (Modern Frontier / Unconditional Lower Bounds — IN PROGRESS):**
+7. ~~**Phase 3 (Modern Frontier / Unconditional Lower Bounds — COMPLETE):**~~
    - ~~**7a. Proof Complexity — Tree-Like Resolution & `PHP_n` Lower Bound (`src/Theory/Frontier/ResolutionPHP.lean`):**~~ Done (commit `84f17de`, zero warnings).
    - ~~**7b. Unconditional Circuit Lower Bounds — Shannon Counting & `PARITY_n` Depth-2 DNF/CNF (`src/Theory/Frontier/CircuitLowerBounds.lean`):**~~ Done (commit `36b75cc`, zero warnings).
    - ~~**7c. General (DAG) Resolution & Ben-Sasson–Wigderson Size–Width Trade-off (`src/Theory/Frontier/BSWWidthSize.lean`):**~~ Done (commit `694bd14`, zero warnings).
    - ~~**7d. End-to-End Unconditional Exponential General DAG Resolution Lower Bound (`src/Theory/Frontier/DAGResolutionLowerBound.lean`):**~~ Done (commit `eb955a5`, zero warnings).
-   - **Next (7e):** Deterministic Time Hierarchy Theorem (`P ⊊ EXP`), followed by parked **Milestone 5b** (`NPComplete ThreeSATLang`) and **Phase 4** linter warning cleanup (`SATVerifier.lean`, `CookLevinTableau.lean`, `Relativization.lean`).
+   - ~~**7e. Deterministic Time Hierarchy Foundations (`src/Theory/Frontier/TimeHierarchy.lean`):**~~ Done (commit `c79d2a0`, zero warnings; `P ⊆ EXP`, complement closure, unconditional `diagLang ∉ P`, and modular `p_ssubset_exp_of_universal`).
+8. **Phase 4 & Parked Constructions:**
+   - **Phase 4 (Next):** Linter warning cleanup in `SATVerifier.lean`, `CookLevinTableau.lean`, and `Relativization.lean` for a 100% zero-warning build.
+   - **Parked Constructions:** Syntactic `PolyComputable` DTM emitter for `NPComplete ThreeSATLang` (**Milestone 5b**) and explicit single-tape `UniversalDTMSimulator` instantiation.
 
 ## Open Conjectures & Literature Obligations
 - `[CONJECTURE]` `Assumptions.Conjectures.OpenConjectures.main_obligation` (`PNeqNP`)
 
 ## Next Concrete Step
-1. Proceed to **Milestone 7e: Deterministic Time Hierarchy Theorem (`P ⊊ EXP`)**.
+1. Run **Phase 4** linter warning cleanup (`SATVerifier.lean`, `CookLevinTableau.lean`, `Relativization.lean`) or tackle parked **Milestone 5b** (`NPComplete ThreeSATLang`).
